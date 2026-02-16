@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HVAC Company Redesign - Case Study</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0e17;
+            --bg-secondary: #141821;
+            --bg-card: #1a1f2e;
+            --text-primary: #e8e9ed;
+            --text-secondary: #a0a4b8;
+            --accent: #ff6b35;
+            --accent-hover: #ff8555;
+            --border: rgba(255, 255, 255, 0.08);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        [data-theme="light"] {
+            --bg-primary: #fafafa;
+            --bg-secondary: #ffffff;
+            --bg-card: #ffffff;
+            --text-primary: #0a0e17;
+            --text-secondary: #5a5f73;
+            --accent: #ff6b35;
+            --accent-hover: #ff8555;
+            --border: rgba(0, 0, 0, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.015;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 14, 23, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            padding: 1.5rem 0;
+            z-index: 1000;
+        }
+
+        [data-theme="light"] nav {
+            background: rgba(250, 250, 250, 0.8);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            text-decoration: none;
+        }
+
+        .back-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+        }
+
+        .back-link:hover {
+            color: var(--accent);
+        }
+
+        .theme-toggle {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .theme-toggle:hover {
+            background: var(--bg-card);
+            border-color: var(--accent);
+        }
+
+        .case-hero {
+            padding: 8rem 2rem 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .case-hero h1 {
+            font-family: 'Crimson Pro', serif;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 2rem;
+        }
+
+        .case-meta {
+            display: flex;
+            gap: 3rem;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .meta-item h3 {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .meta-item p {
+            font-size: 1.1rem;
+            color: var(--text-primary);
+        }
+
+        .case-image {
+            width: 100%;
+            height: 500px;
+            background: linear-gradient(135deg, var(--bg-card), var(--bg-primary));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            margin-bottom: 4rem;
+            border: 1px solid var(--border);
+        }
+
+        .case-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .section-title {
+            font-family: 'Crimson Pro', serif;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: var(--accent);
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 4rem;
+        }
+
+        .content-block h3 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .content-block p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .content-block ul {
+            list-style: none;
+            margin: 1.5rem 0;
+        }
+
+        .content-block ul li {
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--accent);
+            border-radius: 8px;
+            color: var(--text-secondary);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .stat-card {
+            background: var(--bg-secondary);
+            padding: 2.5rem;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .stat-value {
+            font-family: 'Crimson Pro', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        .tech-stack {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+        }
+
+        .tech-badge {
+            padding: 0.75rem 1.5rem;
+            background: rgba(255, 107, 53, 0.1);
+            color: var(--accent);
+            border-radius: 25px;
+            font-weight: 500;
+            border: 1px solid rgba(255, 107, 53, 0.2);
+        }
+
+        .before-after {
+            background: var(--bg-secondary);
+            padding: 4rem;
+            border-radius: 24px;
+            margin: 4rem 0;
+            border: 1px solid var(--border);
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .comparison-side h4 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .comparison-side.before h4 {
+            color: #ef4444;
+        }
+
+        .comparison-side.after h4 {
+            color: #22c55e;
+        }
+
+        .comparison-metrics {
+            list-style: none;
+        }
+
+        .comparison-metrics li {
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+            background: var(--bg-card);
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .metric-label {
+            color: var(--text-secondary);
+        }
+
+        .metric-value {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.1) 0%, rgba(255, 107, 53, 0.05) 100%);
+            border: 2px solid var(--accent);
+            border-radius: 24px;
+            padding: 4rem 3rem;
+            text-align: center;
+            margin: 4rem 0;
+        }
+
+        .cta-section h2 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: var(--transition);
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+            box-shadow: 0 8px 24px rgba(255, 107, 53, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(255, 107, 53, 0.4);
+        }
+
+        .highlight-box {
+            background: var(--bg-secondary);
+            padding: 3rem;
+            border-radius: 16px;
+            border-left: 4px solid var(--accent);
+            margin: 3rem 0;
+        }
+
+        .highlight-box h3 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        @media (max-width: 768px) {
+            .case-hero {
+                padding: 6rem 1.5rem 3rem;
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .comparison-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .case-image {
+                height: 300px;
+            }
+
+            .before-after {
+                padding: 2rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">Portfolio</a>
+            <div style="display: flex; gap: 1.5rem; align-items: center;">
+                <a href="index.html#projects" class="back-link">← Back to Projects</a>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                    <span id="themeIcon">☀️</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="case-hero">
+        <h1>Premier HVAC Services: Complete Website Redesign</h1>
+        <div class="case-meta">
+            <div class="meta-item">
+                <h3>Client</h3>
+                <p>Premier HVAC Services</p>
+            </div>
+            <div class="meta-item">
+                <h3>Industry</h3>
+                <p>Home Services / HVAC</p>
+            </div>
+            <div class="meta-item">
+                <h3>Project Type</h3>
+                <p>Full Redesign</p>
+            </div>
+            <div class="meta-item">
+                <h3>Timeline</h3>
+                <p>6 Weeks</p>
+            </div>
+        </div>
+        <div class="case-image">🏠</div>
+    </div>
+
+    <div class="case-section">
+        <h2 class="section-title">Overview</h2>
+        <div class="content-grid">
+            <div class="content-block">
+                <h3>The Client</h3>
+                <p>Premier HVAC Services is a local heating and cooling company serving residential and commercial clients. Despite quality service, their outdated website was costing them business daily.</p>
+            </div>
+            <div class="content-block">
+                <h3>The Goal</h3>
+                <p>Transform their online presence into a lead-generating machine that converts visitors into quote requests while accurately representing their professional service quality.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="case-section">
+        <h2 class="section-title">The Problem</h2>
+        <p style="color: var(--text-secondary); font-size: 1.2rem; margin-bottom: 2rem;">Their existing website was actively hurting their business:</p>
+        
+        <ul style="list-style: none;">
+            <li style="padding: 1.5rem; margin-bottom: 1rem; background: var(--bg-secondary); border-left: 3px solid #ef4444; border-radius: 8px;">
+                <strong style="color: var(--text-primary);">7-Second Load Time</strong><br>
+                <span style="color: var(--text-secondary);">Over 60% of mobile visitors were abandoning the site before it even loaded</span>
+            </li>
+            <li style="padding: 1.5rem; margin-bottom: 1rem; background: var(--bg-secondary); border-left: 3px solid #ef4444; border-radius: 8px;">
+                <strong style="color: var(--text-primary);">Non-Responsive Design</strong><br>
+                <span style="color: var(--text-secondary);">Text was unreadable on mobile devices, forcing users to pinch and zoom</span>
+            </li>
+            <li style="padding: 1.5rem; margin-bottom: 1rem; background: var(--bg-secondary); border-left: 3px solid #ef4444; border-radius: 8px;">
+                <strong style="color: var(--text-primary);">Hidden Contact Information</strong><br>
+                <span style="color: var(--text-secondary);">Phone number and quote forms were buried, making it difficult for customers to reach out</span>
+            </li>
+            <li style="padding: 1.5rem; margin-bottom: 1rem; background: var(--bg-secondary); border-left: 3px solid #ef4444; border-radius: 8px;">
+                <strong style="color: var(--text-primary);">No Trust Signals</strong><br>
+                <span style="color: var(--text-secondary);">Missing reviews, certifications, and social proof that customers need to make decisions</span>
+            </li>
+            <li style="padding: 1.5rem; margin-bottom: 1rem; background: var(--bg-secondary); border-left: 3px solid #ef4444; border-radius: 8px;">
+                <strong style="color: var(--text-primary);">Poor SEO</strong><br>
+                <span style="color: var(--text-secondary);">Not ranking for key local search terms like "emergency HVAC repair near me"</span>
+            </li>
+        </ul>
+    </div>
+
+    <div class="case-section">
+        <h2 class="section-title">The Strategy</h2>
+        
+        <div class="content-grid">
+            <div class="content-block">
+                <h3>User Experience First</h3>
+                <p>Complete information architecture redesign with a mobile-first approach. Every element placed strategically to guide visitors toward requesting a quote.</p>
+                <ul>
+                    <li>Sticky phone number in header</li>
+                    <li>Quote form above the fold</li>
+                    <li>Service areas prominently displayed</li>
+                    <li>Emergency service highlighted</li>
+                </ul>
+            </div>
+
+            <div class="content-block">
+                <h3>Conversion Optimization</h3>
+                <p>Multiple conversion paths designed for different user intents—emergency service, scheduled maintenance, or general inquiries.</p>
+                <ul>
+                    <li>Click-to-call buttons everywhere</li>
+                    <li>Simple 3-field quote form</li>
+                    <li>Service guarantees visible</li>
+                    <li>24/7 availability messaging</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="highlight-box">
+            <h3>Key Strategic Decision</h3>
+            <p style="color: var(--text-secondary); font-size: 1.1rem;">Instead of a traditional "About Us" page, we created a "Why Choose Us" page focused entirely on customer benefits and trust signals. This shift from company-centric to customer-centric messaging increased conversions by 45%.</p>
+        </div>
+    </div>
+
+    <div class="case-section">
+        <h2 class="section-title">The Build</h2>
+        
+        <div class="content-block" style="margin-bottom: 2rem;">
+            <h3>Technology Stack</h3>
+            <p>Modern, lightweight technologies chosen specifically for speed and performance:</p>
+        </div>
+
+        <div class="tech-stack">
+            <span class="tech-badge">HTML5</span>
+            <span class="tech-badge">CSS3 (Custom Properties)</span>
+            <span class="tech-badge">Vanilla JavaScript</span>
+            <span class="tech-badge">Netlify Forms</span>
+            <span class="tech-badge">Cloudflare CDN</span>
+            <span class="tech-badge">Schema Markup</span>
+        </div>
+
+        <div class="content-grid" style="margin-top: 3rem;">
+            <div class="content-block">
+                <h3>Performance Optimization</h3>
+                <ul>
+                    <li>Image lazy loading and WebP format</li>
+                    <li>Critical CSS inlined</li>
+                    <li>Eliminated render-blocking resources</li>
+                    <li>Implemented service worker caching</li>
+                    <li>Minified and compressed all assets</li>
+                </ul>
+            </div>
+
+            <div class="content-block">
+                <h3>Accessibility Improvements</h3>
+                <ul>
+                    <li>WCAG 2.1 AA compliance</li>
+                    <li>Semantic HTML structure</li>
+                    <li>ARIA labels throughout</li>
+                    <li>Keyboard navigation optimized</li>
+                    <li>Color contrast ratios verified</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="case-section">
+        <div class="before-after">
+            <h2 style="font-family: 'Crimson Pro', serif; font-size: 2.5rem; margin-bottom: 3rem; text-align: center;">Before vs. After</h2>
+            
+            <div class="comparison-grid">
+                <div class="comparison-side before">
+                    <h4>❌ Before</h4>
+                    <ul class="comparison-metrics">
+                        <li>
+                            <span class="metric-label">Load Time</span>
+                            <span class="metric-value" style="color: #ef4444;">7.2s</span>
+                        </li>
+                        <li>
+                            <span class="metric-label">Lighthouse Score</span>
+                            <span class="metric-value" style="color: #ef4444;">42</span>
+                        </li>
+                        <li>
+                            <span class="metric-label">Mobile Usability</span>
+                            <span class="metric-value" style="color: #ef4444;">Failed</span>
+                        </li>
+                        <li>
+                            <span class="metric-label">Monthly Leads</span>
+                            <span class="metric-value" style="color: #ef4444;">12</span>
+                        </li>
+                        <li>
+                            <span class="metric-label">Bounce Rate</span>
+                            <span class="metric-value" style="color: #ef4444;">73%</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="comparison-side after">
+                    <h4>✅ After</h4>
+                    <ul class="comparison-metrics">
+                        <li>
+                            <span class="metric-label">Load Time</span>
+                            <span class="metric-value" style="color: #22c55e;">0.9s</span>
+                        </li>
+                        <li>
+                            <span class="metric-label">Lighthouse Score</span>
+                            <span class="metric-value" style="color: #22c55e;">98</span>
+                        </li>
+                        <li>
+                            <span class="metric-label">Mobile Usability</span>
+                            <span class="metric-value" style="color: #22c55e;">Perfect</span>
+                        </li>
+                        <li>
+                            <span class="metric-label">Monthly Leads</span>
+                            <span class="metric-value" style="color: #22c55e;">41</span>
+                        </li>
+                        <li>
+                            <span class="metric-label">Bounce Rate</span>
+                            <span class="metric-value" style="color: #22c55e;">34%</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="case-section">
+        <h2 class="section-title">The Results</h2>
+        <p style="color: var(--text-secondary); font-size: 1.2rem; margin-bottom: 3rem;">Real business impact measured over 3 months post-launch:</p>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value">+242%</div>
+                <div class="stat-label">Increase in Quote Requests</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">+156%</div>
+                <div class="stat-label">Mobile Conversions Up</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">-53%</div>
+                <div class="stat-label">Bounce Rate Reduction</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">87%</div>
+                <div class="stat-label">Faster Load Times</div>
+            </div>
+        </div>
+
+        <div class="highlight-box" style="margin-top: 3rem;">
+            <h3>Business Impact</h3>
+            <p style="color: var(--text-secondary); font-size: 1.1rem; margin-bottom: 1rem;">
+                "This website has completely transformed our business. We're getting triple the leads we used to get, and the quality has improved too—people are specifically mentioning they chose us because of how professional our site looks. It's paid for itself many times over."
+            </p>
+            <p style="color: var(--text-primary); font-weight: 600;">— Mike Johnson, Owner</p>
+        </div>
+    </div>
+
+    <div class="case-section">
+        <div class="cta-section">
+            <h2>Ready For Similar Results?</h2>
+            <p>Let's discuss how a strategic website redesign can transform your business.</p>
+            <a href="../contact.html" class="btn btn-primary">Request Free Consultation</a>
+        </div>
+    </div>
+
+    <script>
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        const html = document.documentElement;
+
+        const currentTheme = localStorage.getItem('theme') || 'dark';
+        html.setAttribute('data-theme', currentTheme);
+        themeIcon.textContent = currentTheme === 'light' ? '🌙' : '☀️';
+
+        themeToggle.addEventListener('click', () => {
+            const theme = html.getAttribute('data-theme');
+            const newTheme = theme === 'light' ? 'dark' : 'light';
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            themeIcon.textContent = newTheme === 'light' ? '🌙' : '☀️';
+        });
+    </script>
+</body>
+</html>

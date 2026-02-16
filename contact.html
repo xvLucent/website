@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Get Started - Free Consultation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0e17;
+            --bg-secondary: #141821;
+            --bg-card: #1a1f2e;
+            --text-primary: #e8e9ed;
+            --text-secondary: #a0a4b8;
+            --accent: #ff6b35;
+            --accent-hover: #ff8555;
+            --border: rgba(255, 255, 255, 0.08);
+            --success: #22c55e;
+            --error: #ef4444;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        [data-theme="light"] {
+            --bg-primary: #fafafa;
+            --bg-secondary: #ffffff;
+            --bg-card: #ffffff;
+            --text-primary: #0a0e17;
+            --text-secondary: #5a5f73;
+            --accent: #ff6b35;
+            --accent-hover: #ff8555;
+            --border: rgba(0, 0, 0, 0.08);
+            --success: #22c55e;
+            --error: #ef4444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.015;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 14, 23, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            padding: 1.5rem 0;
+            z-index: 1000;
+        }
+
+        [data-theme="light"] nav {
+            background: rgba(250, 250, 250, 0.8);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            text-decoration: none;
+        }
+
+        .back-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+        }
+
+        .back-link:hover {
+            color: var(--accent);
+        }
+
+        .theme-toggle {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .theme-toggle:hover {
+            background: var(--bg-card);
+            border-color: var(--accent);
+        }
+
+        .contact-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 8rem 2rem 4rem;
+        }
+
+        .contact-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .contact-header h1 {
+            font-family: 'Crimson Pro', serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            margin-bottom: 1rem;
+        }
+
+        .contact-header p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            margin-bottom: 3rem;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: var(--bg-secondary);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 1rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent), var(--accent-hover));
+            border-radius: 10px;
+            transition: width 0.3s ease;
+        }
+
+        .progress-steps {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+        }
+
+        .progress-step {
+            color: var(--text-secondary);
+            transition: var(--transition);
+        }
+
+        .progress-step.active {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        /* Form Styles */
+        .form-container {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 3rem;
+        }
+
+        .form-step {
+            display: none;
+        }
+
+        .form-step.active {
+            display: block;
+            animation: fadeInUp 0.4s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .form-step h2 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-step p {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .required {
+            color: var(--error);
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 1rem 1.25rem;
+            background: var(--bg-card);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            color: var(--text-primary);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        input.error, textarea.error, select.error {
+            border-color: var(--error);
+        }
+
+        input.success, textarea.success, select.success {
+            border-color: var(--success);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .error-message {
+            color: var(--error);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .char-counter {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            text-align: right;
+            margin-top: 0.5rem;
+        }
+
+        .char-counter.warning {
+            color: var(--accent);
+        }
+
+        /* Custom Radio/Checkbox */
+        .service-options {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .service-option {
+            position: relative;
+        }
+
+        .service-option input[type="radio"],
+        .service-option input[type="checkbox"] {
+            position: absolute;
+            opacity: 0;
+        }
+
+        .service-option label {
+            display: flex;
+            align-items: center;
+            padding: 1.25rem;
+            background: var(--bg-card);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .service-option input:checked + label {
+            border-color: var(--accent);
+            background: rgba(255, 107, 53, 0.05);
+        }
+
+        .service-option label:hover {
+            border-color: var(--accent);
+        }
+
+        .radio-custom {
+            width: 24px;
+            height: 24px;
+            border: 2px solid var(--border);
+            border-radius: 50%;
+            margin-right: 1rem;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .service-option input:checked + label .radio-custom {
+            border-color: var(--accent);
+        }
+
+        .service-option input:checked + label .radio-custom::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 12px;
+            height: 12px;
+            background: var(--accent);
+            border-radius: 50%;
+        }
+
+        .service-info {
+            flex: 1;
+        }
+
+        .service-info strong {
+            display: block;
+            margin-bottom: 0.25rem;
+            font-size: 1.1rem;
+        }
+
+        .service-info span {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Buttons */
+        .form-navigation {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: 'DM Sans', sans-serif;
+            flex: 1;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-primary);
+            border: 2px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent);
+        }
+
+        /* Success State */
+        .success-state {
+            display: none;
+            text-align: center;
+            padding: 3rem;
+        }
+
+        .success-state.show {
+            display: block;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--success);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+            font-size: 3rem;
+            animation: scaleIn 0.5s ease;
+        }
+
+        @keyframes scaleIn {
+            from {
+                transform: scale(0);
+            }
+            to {
+                transform: scale(1);
+            }
+        }
+
+        .success-state h2 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .success-state p {
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            border: 3px solid var(--border);
+            border-top: 3px solid var(--accent);
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+            display: inline-block;
+            margin-right: 0.5rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 768px) {
+            .contact-container {
+                padding: 6rem 1.5rem 3rem;
+            }
+
+            .form-container {
+                padding: 2rem;
+            }
+
+            .form-navigation {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">Portfolio</a>
+            <div style="display: flex; gap: 1.5rem; align-items: center;">
+                <a href="index.html" class="back-link">← Back to Home</a>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                    <span id="themeIcon">☀️</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="contact-container">
+        <div class="contact-header">
+            <h1>Let's Work Together</h1>
+            <p>Tell me about your project and I'll get back to you within 24 hours with a custom proposal.</p>
+        </div>
+
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 33.33%;"></div>
+            </div>
+            <div class="progress-steps">
+                <span class="progress-step active" data-step="1">1. Service</span>
+                <span class="progress-step" data-step="2">2. Details</span>
+                <span class="progress-step" data-step="3">3. Contact</span>
+            </div>
+        </div>
+
+        <div class="form-container">
+            <form id="contactForm">
+                <!-- Step 1: Service Selection -->
+                <div class="form-step active" data-step="1">
+                    <h2>What can I help you with?</h2>
+                    <p>Select the service you're interested in</p>
+
+                    <div class="service-options">
+                        <div class="service-option">
+                            <input type="radio" name="service" id="service1" value="website-build" required>
+                            <label for="service1">
+                                <span class="radio-custom"></span>
+                                <span class="service-info">
+                                    <strong>New Website Build</strong>
+                                    <span>Complete website from scratch</span>
+                                </span>
+                            </label>
+                        </div>
+
+                        <div class="service-option">
+                            <input type="radio" name="service" id="service2" value="website-redesign">
+                            <label for="service2">
+                                <span class="radio-custom"></span>
+                                <span class="service-info">
+                                    <strong>Website Redesign</strong>
+                                    <span>Upgrade your existing site</span>
+                                </span>
+                            </label>
+                        </div>
+
+                        <div class="service-option">
+                            <input type="radio" name="service" id="service3" value="landing-page">
+                            <label for="service3">
+                                <span class="radio-custom"></span>
+                                <span class="service-info">
+                                    <strong>Landing Page</strong>
+                                    <span>High-converting single page</span>
+                                </span>
+                            </label>
+                        </div>
+
+                        <div class="service-option">
+                            <input type="radio" name="service" id="service4" value="optimization">
+                            <label for="service4">
+                                <span class="radio-custom"></span>
+                                <span class="service-info">
+                                    <strong>Performance Optimization</strong>
+                                    <span>Speed & SEO improvements</span>
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+                    <span class="error-message" id="serviceError">Please select a service</span>
+
+                    <div class="form-navigation">
+                        <button type="button" class="btn btn-primary" onclick="nextStep()">Continue</button>
+                    </div>
+                </div>
+
+                <!-- Step 2: Project Details -->
+                <div class="form-step" data-step="2">
+                    <h2>Tell me about your project</h2>
+                    <p>The more details you provide, the better I can help</p>
+
+                    <div class="form-group">
+                        <label for="businessType">Business Type <span class="required">*</span></label>
+                        <select id="businessType" name="businessType" required>
+                            <option value="">Select your industry</option>
+                            <option value="hvac">HVAC / Heating & Cooling</option>
+                            <option value="roofing">Roofing</option>
+                            <option value="barber">Barber Shop / Salon</option>
+                            <option value="gym">Gym / Fitness Studio</option>
+                            <option value="car-detailing">Car Detailing</option>
+                            <option value="construction">Construction</option>
+                            <option value="restaurant">Restaurant / Food Service</option>
+                            <option value="retail">Retail / E-commerce</option>
+                            <option value="other">Other</option>
+                        </select>
+                        <span class="error-message" id="businessTypeError">Please select your business type</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="timeline">Project Timeline</label>
+                        <select id="timeline" name="timeline">
+                            <option value="urgent">ASAP / Urgent</option>
+                            <option value="1-2weeks">1-2 Weeks</option>
+                            <option value="1month" selected>Within 1 Month</option>
+                            <option value="flexible">Flexible</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="budget">Estimated Budget</label>
+                        <select id="budget" name="budget">
+                            <option value="1-3k">$1,000 - $3,000</option>
+                            <option value="3-5k" selected>$3,000 - $5,000</option>
+                            <option value="5-10k">$5,000 - $10,000</option>
+                            <option value="10k+">$10,000+</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="projectDetails">Project Description <span class="required">*</span></label>
+                        <textarea 
+                            id="projectDetails" 
+                            name="projectDetails" 
+                            placeholder="Tell me about your goals, target audience, and what success looks like for you..."
+                            maxlength="1000"
+                            required
+                        ></textarea>
+                        <div class="char-counter" id="charCounter">0 / 1000 characters</div>
+                        <span class="error-message" id="projectDetailsError">Please provide project details (minimum 50 characters)</span>
+                    </div>
+
+                    <div class="form-navigation">
+                        <button type="button" class="btn btn-secondary" onclick="prevStep()">Back</button>
+                        <button type="button" class="btn btn-primary" onclick="nextStep()">Continue</button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Contact Information -->
+                <div class="form-step" data-step="3">
+                    <h2>How can I reach you?</h2>
+                    <p>I'll get back to you within 24 hours</p>
+
+                    <div class="form-group">
+                        <label for="fullName">Full Name <span class="required">*</span></label>
+                        <input 
+                            type="text" 
+                            id="fullName" 
+                            name="fullName" 
+                            placeholder="John Smith"
+                            required
+                        >
+                        <span class="error-message" id="fullNameError">Please enter your full name</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address <span class="required">*</span></label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email" 
+                            placeholder="john@example.com"
+                            required
+                        >
+                        <span class="error-message" id="emailError">Please enter a valid email address</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input 
+                            type="tel" 
+                            id="phone" 
+                            name="phone" 
+                            placeholder="(555) 123-4567"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="website">Current Website (if applicable)</label>
+                        <input 
+                            type="url" 
+                            id="website" 
+                            name="website" 
+                            placeholder="https://yourwebsite.com"
+                        >
+                    </div>
+
+                    <div class="form-navigation">
+                        <button type="button" class="btn btn-secondary" onclick="prevStep()">Back</button>
+                        <button type="submit" class="btn btn-primary" id="submitBtn">
+                            Submit Request
+                        </button>
+                    </div>
+                </div>
+            </form>
+
+            <!-- Success State -->
+            <div class="success-state" id="successState">
+                <div class="success-icon">✓</div>
+                <h2>Request Received!</h2>
+                <p>Thank you for reaching out. I'll review your project details and get back to you within 24 hours with a custom proposal.</p>
+                <a href="index.html" class="btn btn-primary" style="display: inline-block;">Back to Home</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        const html = document.documentElement;
+
+        const currentTheme = localStorage.getItem('theme') || 'dark';
+        html.setAttribute('data-theme', currentTheme);
+        themeIcon.textContent = currentTheme === 'light' ? '🌙' : '☀️';
+
+        themeToggle.addEventListener('click', () => {
+            const theme = html.getAttribute('data-theme');
+            const newTheme = theme === 'light' ? 'dark' : 'light';
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            themeIcon.textContent = newTheme === 'light' ? '🌙' : '☀️';
+        });
+
+        // Multi-step Form Logic
+        let currentStep = 1;
+        const totalSteps = 3;
+
+        function updateProgress() {
+            const progress = (currentStep / totalSteps) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+
+            document.querySelectorAll('.progress-step').forEach(step => {
+                const stepNum = parseInt(step.dataset.step);
+                step.classList.toggle('active', stepNum === currentStep);
+            });
+        }
+
+        function showStep(step) {
+            document.querySelectorAll('.form-step').forEach(s => s.classList.remove('active'));
+            document.querySelector(`.form-step[data-step="${step}"]`).classList.add('active');
+            currentStep = step;
+            updateProgress();
+
+            // Save to localStorage
+            localStorage.setItem('formStep', step);
+            saveFormData();
+        }
+
+        function nextStep() {
+            if (validateStep(currentStep)) {
+                if (currentStep < totalSteps) {
+                    showStep(currentStep + 1);
+                }
+            }
+        }
+
+        function prevStep() {
+            if (currentStep > 1) {
+                showStep(currentStep - 1);
+            }
+        }
+
+        function validateStep(step) {
+            let isValid = true;
+
+            if (step === 1) {
+                const service = document.querySelector('input[name="service"]:checked');
+                if (!service) {
+                    showError('serviceError');
+                    isValid = false;
+                } else {
+                    hideError('serviceError');
+                }
+            }
+
+            if (step === 2) {
+                const businessType = document.getElementById('businessType');
+                const projectDetails = document.getElementById('projectDetails');
+
+                if (!businessType.value) {
+                    showError('businessTypeError');
+                    businessType.classList.add('error');
+                    isValid = false;
+                } else {
+                    hideError('businessTypeError');
+                    businessType.classList.remove('error');
+                    businessType.classList.add('success');
+                }
+
+                if (projectDetails.value.length < 50) {
+                    showError('projectDetailsError');
+                    projectDetails.classList.add('error');
+                    isValid = false;
+                } else {
+                    hideError('projectDetailsError');
+                    projectDetails.classList.remove('error');
+                    projectDetails.classList.add('success');
+                }
+            }
+
+            return isValid;
+        }
+
+        function showError(errorId) {
+            document.getElementById(errorId).classList.add('show');
+        }
+
+        function hideError(errorId) {
+            document.getElementById(errorId).classList.remove('show');
+        }
+
+        // Character Counter
+        const projectDetails = document.getElementById('projectDetails');
+        const charCounter = document.getElementById('charCounter');
+
+        projectDetails.addEventListener('input', () => {
+            const count = projectDetails.value.length;
+            charCounter.textContent = `${count} / 1000 characters`;
+            
+            if (count > 900) {
+                charCounter.classList.add('warning');
+            } else {
+                charCounter.classList.remove('warning');
+            }
+        });
+
+        // Email Validation
+        const emailInput = document.getElementById('email');
+        emailInput.addEventListener('blur', () => {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (emailInput.value && !emailRegex.test(emailInput.value)) {
+                emailInput.classList.add('error');
+                showError('emailError');
+            } else {
+                emailInput.classList.remove('error');
+                hideError('emailError');
+            }
+        });
+
+        // Form Submission
+        document.getElementById('contactForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const fullName = document.getElementById('fullName');
+            const email = document.getElementById('email');
+
+            let isValid = true;
+
+            if (!fullName.value.trim()) {
+                showError('fullNameError');
+                fullName.classList.add('error');
+                isValid = false;
+            } else {
+                hideError('fullNameError');
+                fullName.classList.add('success');
+            }
+
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email.value)) {
+                showError('emailError');
+                email.classList.add('error');
+                isValid = false;
+            } else {
+                hideError('emailError');
+                email.classList.add('success');
+            }
+
+            if (isValid) {
+                const submitBtn = document.getElementById('submitBtn');
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<span class="spinner"></span>Submitting...';
+
+                // Simulate API call
+                await new Promise(resolve => setTimeout(resolve, 1500));
+
+                // Show success state
+                document.getElementById('contactForm').style.display = 'none';
+                document.getElementById('successState').classList.add('show');
+
+                // Clear localStorage
+                localStorage.removeItem('formStep');
+                localStorage.removeItem('formData');
+            }
+        });
+
+        // Save Form Data to localStorage
+        function saveFormData() {
+            const formData = {
+                service: document.querySelector('input[name="service"]:checked')?.value || '',
+                businessType: document.getElementById('businessType').value,
+                timeline: document.getElementById('timeline').value,
+                budget: document.getElementById('budget').value,
+                projectDetails: document.getElementById('projectDetails').value,
+                fullName: document.getElementById('fullName').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                website: document.getElementById('website').value
+            };
+            localStorage.setItem('formData', JSON.stringify(formData));
+        }
+
+        // Load Form Data from localStorage
+        function loadFormData() {
+            const savedData = localStorage.getItem('formData');
+            if (savedData) {
+                const data = JSON.parse(savedData);
+                
+                if (data.service) {
+                    const serviceInput = document.querySelector(`input[value="${data.service}"]`);
+                    if (serviceInput) serviceInput.checked = true;
+                }
+                
+                document.getElementById('businessType').value = data.businessType || '';
+                document.getElementById('timeline').value = data.timeline || '1month';
+                document.getElementById('budget').value = data.budget || '3-5k';
+                document.getElementById('projectDetails').value = data.projectDetails || '';
+                document.getElementById('fullName').value = data.fullName || '';
+                document.getElementById('email').value = data.email || '';
+                document.getElementById('phone').value = data.phone || '';
+                document.getElementById('website').value = data.website || '';
+
+                // Update char counter
+                const count = data.projectDetails?.length || 0;
+                charCounter.textContent = `${count} / 1000 characters`;
+            }
+
+            const savedStep = localStorage.getItem('formStep');
+            if (savedStep) {
+                showStep(parseInt(savedStep));
+            }
+        }
+
+        // Auto-save on input
+        document.querySelectorAll('input, textarea, select').forEach(field => {
+            field.addEventListener('input', saveFormData);
+            field.addEventListener('change', saveFormData);
+        });
+
+        // Load saved data on page load
+        window.addEventListener('load', loadFormData);
+    </script>
+</body>
+</html>

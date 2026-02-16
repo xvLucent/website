@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitness Studio Landing Page - Case Study</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0e17;
+            --bg-secondary: #141821;
+            --bg-card: #1a1f2e;
+            --text-primary: #e8e9ed;
+            --text-secondary: #a0a4b8;
+            --accent: #ff6b35;
+            --accent-hover: #ff8555;
+            --border: rgba(255, 255, 255, 0.08);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        [data-theme="light"] {
+            --bg-primary: #fafafa;
+            --bg-secondary: #ffffff;
+            --bg-card: #ffffff;
+            --text-primary: #0a0e17;
+            --text-secondary: #5a5f73;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.015;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 14, 23, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            padding: 1.5rem 0;
+            z-index: 1000;
+        }
+
+        [data-theme="light"] nav {
+            background: rgba(250, 250, 250, 0.8);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            text-decoration: none;
+        }
+
+        .back-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+        }
+
+        .back-link:hover {
+            color: var(--accent);
+        }
+
+        .theme-toggle {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .theme-toggle:hover {
+            background: var(--bg-card);
+            border-color: var(--accent);
+        }
+
+        .case-hero {
+            padding: 8rem 2rem 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .case-hero h1 {
+            font-family: 'Crimson Pro', serif;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 2rem;
+        }
+
+        .case-meta {
+            display: flex;
+            gap: 3rem;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .meta-item h3 {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .meta-item p {
+            font-size: 1.1rem;
+            color: var(--text-primary);
+        }
+
+        .case-image {
+            width: 100%;
+            height: 500px;
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8rem;
+            margin-bottom: 4rem;
+            border: 1px solid var(--border);
+        }
+
+        .case-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .section-title {
+            font-family: 'Crimson Pro', serif;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: var(--accent);
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 4rem;
+        }
+
+        .content-block h3 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .content-block p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .content-block ul {
+            list-style: none;
+            margin: 1.5rem 0;
+        }
+
+        .content-block ul li {
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--accent);
+            border-radius: 8px;
+            color: var(--text-secondary);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .stat-card {
+            background: var(--bg-secondary);
+            padding: 2.5rem;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .stat-value {
+            font-family: 'Crimson Pro', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        .highlight-box {
+            background: var(--bg-secondary);
+            padding: 3rem;
+            border-radius: 16px;
+            border-left: 4px solid var(--accent);
+            margin: 3rem 0;
+        }
+
+        .highlight-box h3 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        .before-after {
+            background: var(--bg-secondary);
+            padding: 4rem;
+            border-radius: 24px;
+            margin: 4rem 0;
+            border: 1px solid var(--border);
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .comparison-side h4 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .comparison-side.before h4 {
+            color: #ef4444;
+        }
+
+        .comparison-side.after h4 {
+            color: #22c55e;
+        }
+
+        .comparison-metrics {
+            list-style: none;
+        }
+
+        .comparison-metrics li {
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+            background: var(--bg-card);
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .metric-label {
+            color: var(--text-secondary);
+        }
+
+        .metric-value {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.1) 0%, rgba(255, 107, 53, 0.05) 100%);
+            border: 2px solid var(--accent);
+            border-radius: 24px;
+            padding: 4rem 3rem;
+            text-align: center;
+            margin: 4rem 0;
+        }
+
+        .cta-section h2 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: var(--transition);
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+            box-shadow: 0 8px 24px rgba(255, 107, 53, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(255, 107, 53, 0.4);
+        }
+
+        @media (max-width: 768px) {
+            .case-hero {
+                padding: 6rem 1.5rem 3rem;
+            }
+
+            .content-grid, .comparison-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .case-image {
+                height: 300px;
+            }
+
+            .before-after {
+                padding: 2rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">Portfolio</a>
+            <div style="display: flex; gap: 1.5rem; align-items: center;">
+                <a href="index.html#projects" class="back-link">← Back to Projects</a>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                    <span id="themeIcon">☀️</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="case-hero">
+        <h1>PowerFit Gym: High-Converting Landing Page</h1>
+        <div class="case-meta">
+            <div class="meta-item">
+                <h3>Client</h3>
+                <p>PowerFit Gym</p>
+            </div>
+            <div class="meta-item">
+                <h3>Industry</h3>
+                <p>Fitness / Gym Studio</p>
+            </div>
+            <div class="meta-item">
+                <h3>Project Type</h3>
+                <p>Landing Page</p>
+            </div>
+            <div class="meta-item">
+                <h3>Timeline</h3>
+                <p>2 Weeks</p>
+            </div>
+        </div>
+        <div class="case-image">🏋️</div>
+    </div>
+
+    <div class="case-section">
+        <h2 class="section-title">Overview</h2>
+        <div class="content-grid">
+            <div class="content-block">
+                <h3>The Client</h3>
+                <p>PowerFit is a boutique fitness studio offering personalized training and group classes. They needed a dedicated landing page for their new trial membership offer to drive local sign-ups.</p>
+            </div>
+            <div class="content-block">
+                <h3>The Goal</h3>
+                <p>Create a high-converting landing page specifically designed to capture trial membership sign-ups from paid advertising campaigns targeting local fitness enthusiasts.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="case-section">
+        <h2 class="section-title">The Problem</h2>
+        <p style="color: var(--text-secondary); font-size: 1.2rem; margin-bottom: 2rem;">Their existing website wasn't converting paid traffic effectively:</p>
+        
+        <ul style="list-style: none;">
+            <li style="padding: 1.5rem; margin-bottom: 1rem; background: var(--bg-secondary); border-left: 3px solid #ef4444; border-radius: 8px;">
+                <strong style="color: var(--text-primary);">Generic Homepage</strong><br>
+                <span style="color: var(--text-secondary);">Sending ad traffic to the main homepage resulted in only 2.1% conversion—too many distractions and unclear next steps</span>
+            </li>
+            <li style="padding: 1.5rem; margin-bottom: 1rem; background: var(--bg-secondary); border-left: 3px solid #ef4444; border-radius: 8px;">
+                <strong style="color: var(--text-primary);">Buried Trial Offer</strong><br>
+                <span style="color: var(--text-secondary);">The trial membership offer was mentioned deep in the site—users had to hunt for it</span>
+            </li>
+            <li style="padding: 1.5rem; margin-bottom: 1rem; background: var(--bg-secondary); border-left: 3px solid #ef4444; border-radius: 8px;">
+                <strong style="color: var(--text-primary);">No Urgency</strong><br>
+                <span style="color: var(--text-secondary);">Nothing encouraging immediate action—visitors would "think about it" and never return</span>
+            </li>
+            <li style="padding: 1.5rem; margin-bottom: 1rem; background: var(--bg-secondary); border-left: 3px solid #ef4444; border-radius: 8px;">
+                <strong style="color: var(--text-primary);">Wasting Ad Spend</strong><br>
+                <span style="color: var(--text-secondary);">$2,000/month in Facebook and Google ads generating minimal ROI due to poor landing page performance</span>
+            </li>
+        </ul>
+    </div>
+
+    <div class="case-section">
+        <h2 class="section-title">The Strategy</h2>
+        
+        <div class="content-grid">
+            <div class="content-block">
+                <h3>Conversion-First Design</h3>
+                <p>Every element strategically placed for one goal: trial sign-ups</p>
+                <ul>
+                    <li>Single, prominent CTA above the fold</li>
+                    <li>Trial offer clearly highlighted</li>
+                    <li>Removed all navigation distractions</li>
+                    <li>Progressive disclosure of information</li>
+                    <li>Social proof strategically placed</li>
+                </ul>
+            </div>
+
+            <div class="content-block">
+                <h3>Psychological Triggers</h3>
+                <p>Applied proven conversion principles:</p>
+                <ul>
+                    <li>Scarcity: "Limited spots available"</li>
+                    <li>Urgency: "Offer expires Friday"</li>
+                    <li>Social proof: Member testimonials</li>
+                    <li>Risk reversal: "No commitment required"</li>
+                    <li>Clear value: "$297 value for just $29"</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="highlight-box">
+            <h3>Key Insight</h3>
+            <p style="color: var(--text-secondary); font-size: 1.1rem;">We A/B tested two approaches: one emphasizing facility features, another focusing on transformation results. The results-focused version (before/after photos, success stories) converted 3x better—people don't buy gym memberships, they buy outcomes.</p>
+        </div>
+    </div>
+
+    <div class="case-section">
+        <h2 class="section-title">Landing Page Elements</h2>
+        <div class="content-block">
+            <p style="color: var(--text-secondary); font-size: 1.1rem; margin-bottom: 2rem;">Strategic sections designed for maximum conversion:</p>
+            <ul>
+                <li><strong>Hero:</strong> Bold headline, trial offer, prominent CTA button, countdown timer</li>
+                <li><strong>Value Proposition:</strong> What makes this gym different in 3 bullet points</li>
+                <li><strong>Social Proof:</strong> 6 member transformation photos with quotes</li>
+                <li><strong>What's Included:</strong> Clear breakdown of trial membership benefits</li>
+                <li><strong>Trainer Profiles:</strong> Build trust with certified professional staff</li>
+                <li><strong>Risk Reversal:</strong> "Try it free, cancel anytime" guarantee</li>
+                <li><strong>Final CTA:</strong> Last chance to claim limited trial offer</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="case-section">
+        <div class="before-after">
+            <h2 style="font-family: 'Crimson Pro', serif; font-size: 2.5rem; margin-bottom: 3rem; text-align: center;">Before vs. After</h2>
+            
+            <div class="comparison-grid">
+                <div class="comparison-side before">
+                    <h4>❌ Before (Homepage)</h4>
+                    <ul class="comparison-metrics">
+                        <li>
+                            <span class="metric-label">Conversion Rate</span>
+                            <span class="metric-value" style="color: #ef4444;">2.1%</span>
+                        </li>
+                        <li>
+                            <span class="metric-label">Trial Signups/Month</span>
+                            <span class="metric-value" style="color: #ef4444;">23</span>
+                        </li>
+                        <li>
+                            <span class="metric-label">Cost Per Signup</span>
+                            <span class="metric-value" style="color: #ef4444;">$87</span>
+                        </li>
+                        <li>
+                            <span class="metric-label">Mobile Optimized</span>
+                            <span class="metric-value" style="color: #ef4444;">No</span>
+                        </li>
+                        <li>
+                            <span class="metric-label">Clear CTA</span>
+                            <span class="metric-value" style="color: #ef4444;">Weak</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="comparison-side after">
+                    <h4>✅ After (Landing Page)</h4>
+                    <ul class="comparison-metrics">
+                        <li>
+                            <span class="metric-label">Conversion Rate</span>
+                            <span class="metric-value" style="color: #22c55e;">12.3%</span>
+                        </li>
+                        <li>
+                            <span class="metric-label">Trial Signups/Month</span>
+                            <span class="metric-value" style="color: #22c55e;">150</span>
+                        </li>
+                        <li>
+                            <span class="metric-label">Cost Per Signup</span>
+                            <span class="metric-value" style="color: #22c55e;">$13</span>
+                        </li>
+                        <li>
+                            <span class="metric-label">Mobile Optimized</span>
+                            <span class="metric-value" style="color: #22c55e;">Yes</span>
+                        </li>
+                        <li>
+                            <span class="metric-label">Clear CTA</span>
+                            <span class="metric-value" style="color: #22c55e;">Strong</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="case-section">
+        <h2 class="section-title">The Results</h2>
+        <p style="color: var(--text-secondary); font-size: 1.2rem; margin-bottom: 3rem;">First month performance:</p>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value">485%</div>
+                <div class="stat-label">Conversion Rate Increase</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">150+</div>
+                <div class="stat-label">Trial Memberships</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">85%</div>
+                <div class="stat-label">Lower Cost Per Signup</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">$45K</div>
+                <div class="stat-label">Revenue Generated</div>
+            </div>
+        </div>
+
+        <div class="highlight-box" style="margin-top: 3rem;">
+            <h3>Business Impact</h3>
+            <p style="color: var(--text-secondary); font-size: 1.1rem; margin-bottom: 1rem;">
+                "We went from wasting money on ads to actually generating serious ROI. The new landing page pays for itself every single day. We've scaled our ad spend 3x because the numbers finally make sense."
+            </p>
+            <p style="color: var(--text-primary); font-weight: 600;">— Tom Chen, Manager</p>
+        </div>
+
+        <div class="content-block" style="margin-top: 3rem;">
+            <h3>Long-Term Success</h3>
+            <p>After 6 months of continuous optimization:</p>
+            <ul>
+                <li>Conversion rate improved to 14.7% (7x original)</li>
+                <li>35% of trial members convert to full memberships</li>
+                <li>Landing page template adapted for other campaigns</li>
+                <li>ROI on advertising increased from 0.8x to 4.2x</li>
+                <li>Became their primary customer acquisition channel</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="case-section">
+        <div class="cta-section">
+            <h2>Need a Landing Page That Converts?</h2>
+            <p>Let's build a page that turns your traffic into customers and maximizes your ad spend.</p>
+            <a href="contact.html" class="btn btn-primary">Request Free Consultation</a>
+        </div>
+    </div>
+
+    <script>
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        const html = document.documentElement;
+
+        const currentTheme = localStorage.getItem('theme') || 'dark';
+        html.setAttribute('data-theme', currentTheme);
+        themeIcon.textContent = currentTheme === 'light' ? '🌙' : '☀️';
+
+        themeToggle.addEventListener('click', () => {
+            const theme = html.getAttribute('data-theme');
+            const newTheme = theme === 'light' ? 'dark' : 'light';
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            themeIcon.textContent = newTheme === 'light' ? '🌙' : '☀️';
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Before & After - Website Transformations</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0e17;
+            --bg-secondary: #141821;
+            --bg-card: #1a1f2e;
+            --text-primary: #e8e9ed;
+            --text-secondary: #a0a4b8;
+            --accent: #ff6b35;
+            --accent-hover: #ff8555;
+            --border: rgba(255, 255, 255, 0.08);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        [data-theme="light"] {
+            --bg-primary: #fafafa;
+            --bg-secondary: #ffffff;
+            --bg-card: #ffffff;
+            --text-primary: #0a0e17;
+            --text-secondary: #5a5f73;
+            --accent: #ff6b35;
+            --accent-hover: #ff8555;
+            --border: rgba(0, 0, 0, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.015;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 14, 23, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            padding: 1.5rem 0;
+            z-index: 1000;
+        }
+
+        [data-theme="light"] nav {
+            background: rgba(250, 250, 250, 0.8);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            text-decoration: none;
+        }
+
+        .back-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+        }
+
+        .back-link:hover {
+            color: var(--accent);
+        }
+
+        .theme-toggle {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .theme-toggle:hover {
+            background: var(--bg-card);
+            border-color: var(--accent);
+        }
+
+        .page-header {
+            padding: 8rem 2rem 4rem;
+            text-align: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .page-header h1 {
+            font-family: 'Crimson Pro', serif;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            margin-bottom: 1rem;
+        }
+
+        .page-header p {
+            font-size: 1.3rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Comparison Container */
+        .comparison-section {
+            max-width: 1200px;
+            margin: 0 auto 5rem;
+            padding: 0 2rem;
+        }
+
+        .comparison-header {
+            margin-bottom: 3rem;
+        }
+
+        .comparison-header h2 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .comparison-header p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        .comparison-container {
+            position: relative;
+            width: 100%;
+            height: 600px;
+            background: var(--bg-secondary);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .comparison-side {
+            position: absolute;
+            top: 0;
+            height: 100%;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .before-side {
+            left: 0;
+            background: linear-gradient(135deg, #1a1f2e 0%, #141821 100%);
+            color: #ef4444;
+        }
+
+        .after-side {
+            right: 0;
+            background: linear-gradient(135deg, #ff6b35 0%, #ff8555 100%);
+            clip-path: inset(0 0 0 50%);
+            color: white;
+        }
+
+        .slider-overlay {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: white;
+            left: 50%;
+            transform: translateX(-50%);
+            cursor: ew-resize;
+            z-index: 10;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .slider-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+            cursor: ew-resize;
+        }
+
+        .slider-button::before {
+            content: '←';
+            position: absolute;
+            left: 12px;
+            color: #0a0e17;
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .slider-button::after {
+            content: '→';
+            position: absolute;
+            right: 12px;
+            color: #0a0e17;
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .comparison-labels {
+            position: absolute;
+            top: 2rem;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 2rem;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .label {
+            padding: 0.75rem 1.5rem;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .label.before {
+            color: #ef4444;
+        }
+
+        .label.after {
+            color: #22c55e;
+        }
+
+        /* Stats Comparison */
+        .stats-comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 3rem;
+            padding: 3rem;
+            background: var(--bg-secondary);
+            border-radius: 20px;
+            border: 1px solid var(--border);
+        }
+
+        .stat-column h3 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .stat-column.before h3 {
+            color: #ef4444;
+        }
+
+        .stat-column.after h3 {
+            color: #22c55e;
+        }
+
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem;
+            background: var(--bg-card);
+            border-radius: 12px;
+            margin-bottom: 1rem;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+        }
+
+        .stat-value {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .stat-column.before .stat-value {
+            color: #ef4444;
+        }
+
+        .stat-column.after .stat-value {
+            color: #22c55e;
+        }
+
+        /* Multiple Comparisons */
+        .comparisons-grid {
+            display: grid;
+            gap: 5rem;
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.1) 0%, rgba(255, 107, 53, 0.05) 100%);
+            border: 2px solid var(--accent);
+            border-radius: 24px;
+            padding: 4rem 3rem;
+            text-align: center;
+            max-width: 1200px;
+            margin: 5rem auto;
+        }
+
+        .cta-section h2 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: var(--transition);
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+            box-shadow: 0 8px 24px rgba(255, 107, 53, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(255, 107, 53, 0.4);
+        }
+
+        @media (max-width: 768px) {
+            .comparison-container {
+                height: 400px;
+            }
+
+            .stats-comparison {
+                grid-template-columns: 1fr;
+                padding: 2rem;
+            }
+
+            .comparison-labels {
+                padding: 0 1rem;
+            }
+
+            .label {
+                padding: 0.5rem 1rem;
+                font-size: 0.8rem;
+            }
+
+            .page-header {
+                padding: 6rem 1.5rem 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">Portfolio</a>
+            <div style="display: flex; gap: 1.5rem; align-items: center;">
+                <a href="index.html#projects" class="back-link">← Back to Projects</a>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                    <span id="themeIcon">☀️</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="page-header">
+        <h1>Before & After Transformations</h1>
+        <p>See the dramatic difference strategic redesigns make. Drag the slider to compare.</p>
+    </div>
+
+    <div class="comparisons-grid">
+        <!-- HVAC Company Comparison -->
+        <div class="comparison-section">
+            <div class="comparison-header">
+                <h2>HVAC Company Redesign</h2>
+                <p>From outdated and slow to modern and fast. A complete transformation that increased leads by 242%.</p>
+            </div>
+
+            <div class="comparison-container" id="comparison1">
+                <div class="comparison-labels">
+                    <span class="label before">❌ Before</span>
+                    <span class="label after">✓ After</span>
+                </div>
+                <div class="comparison-side before-side">
+                    <div style="text-align: center;">
+                        <div style="font-size: 5rem;">🏚️</div>
+                        <div style="font-size: 1.5rem; margin-top: 1rem; color: var(--text-secondary);">Old Design</div>
+                        <div style="font-size: 1rem; margin-top: 0.5rem; color: #ef4444;">7.2s Load Time</div>
+                    </div>
+                </div>
+                <div class="comparison-side after-side" id="afterSide1">
+                    <div style="text-align: center;">
+                        <div style="font-size: 5rem;">🏠</div>
+                        <div style="font-size: 1.5rem; margin-top: 1rem;">New Design</div>
+                        <div style="font-size: 1rem; margin-top: 0.5rem;">0.9s Load Time</div>
+                    </div>
+                </div>
+                <div class="slider-overlay" id="slider1">
+                    <div class="slider-button"></div>
+                </div>
+            </div>
+
+            <div class="stats-comparison">
+                <div class="stat-column before">
+                    <h3>❌ Before</h3>
+                    <div class="stat-item">
+                        <span class="stat-label">Load Time</span>
+                        <span class="stat-value">7.2s</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Lighthouse</span>
+                        <span class="stat-value">42</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Monthly Leads</span>
+                        <span class="stat-value">12</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Bounce Rate</span>
+                        <span class="stat-value">73%</span>
+                    </div>
+                </div>
+
+                <div class="stat-column after">
+                    <h3>✓ After</h3>
+                    <div class="stat-item">
+                        <span class="stat-label">Load Time</span>
+                        <span class="stat-value">0.9s</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Lighthouse</span>
+                        <span class="stat-value">98</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Monthly Leads</span>
+                        <span class="stat-value">41</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Bounce Rate</span>
+                        <span class="stat-value">34%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Barber Shop Comparison -->
+        <div class="comparison-section">
+            <div class="comparison-header">
+                <h2>Barber Shop Booking System</h2>
+                <p>Transformed a basic website into a modern booking platform that reduced no-shows by 60%.</p>
+            </div>
+
+            <div class="comparison-container" id="comparison2">
+                <div class="comparison-labels">
+                    <span class="label before">❌ Before</span>
+                    <span class="label after">✓ After</span>
+                </div>
+                <div class="comparison-side before-side">
+                    <div style="text-align: center;">
+                        <div style="font-size: 5rem;">📞</div>
+                        <div style="font-size: 1.5rem; margin-top: 1rem; color: var(--text-secondary);">Phone Only</div>
+                        <div style="font-size: 1rem; margin-top: 0.5rem; color: #ef4444;">No Online Booking</div>
+                    </div>
+                </div>
+                <div class="comparison-side after-side" id="afterSide2">
+                    <div style="text-align: center;">
+                        <div style="font-size: 5rem;">✂️</div>
+                        <div style="font-size: 1.5rem; margin-top: 1rem;">Modern Platform</div>
+                        <div style="font-size: 1rem; margin-top: 0.5rem;">24/7 Online Booking</div>
+                    </div>
+                </div>
+                <div class="slider-overlay" id="slider2">
+                    <div class="slider-button"></div>
+                </div>
+            </div>
+
+            <div class="stats-comparison">
+                <div class="stat-column before">
+                    <h3>❌ Before</h3>
+                    <div class="stat-item">
+                        <span class="stat-label">Booking Method</span>
+                        <span class="stat-value">Phone</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">No-Show Rate</span>
+                        <span class="stat-value">28%</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">After-Hours Lost</span>
+                        <span class="stat-value">High</span>
+                    </div>
+                </div>
+
+                <div class="stat-column after">
+                    <h3>✓ After</h3>
+                    <div class="stat-item">
+                        <span class="stat-label">Booking Method</span>
+                        <span class="stat-value">Online</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">No-Show Rate</span>
+                        <span class="stat-value">11%</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">After-Hours Capture</span>
+                        <span class="stat-value">+40%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Gym Landing Page Comparison -->
+        <div class="comparison-section">
+            <div class="comparison-header">
+                <h2>Fitness Studio Landing Page</h2>
+                <p>Redesigned landing page that generated 150+ trial memberships in the first month.</p>
+            </div>
+
+            <div class="comparison-container" id="comparison3">
+                <div class="comparison-labels">
+                    <span class="label before">❌ Before</span>
+                    <span class="label after">✓ After</span>
+                </div>
+                <div class="comparison-side before-side">
+                    <div style="text-align: center;">
+                        <div style="font-size: 5rem;">📄</div>
+                        <div style="font-size: 1.5rem; margin-top: 1rem; color: var(--text-secondary);">Generic Page</div>
+                        <div style="font-size: 1rem; margin-top: 0.5rem; color: #ef4444;">2% Conversion</div>
+                    </div>
+                </div>
+                <div class="comparison-side after-side" id="afterSide3">
+                    <div style="text-align: center;">
+                        <div style="font-size: 5rem;">🏋️</div>
+                        <div style="font-size: 1.5rem; margin-top: 1rem;">Optimized Page</div>
+                        <div style="font-size: 1rem; margin-top: 0.5rem;">12% Conversion</div>
+                    </div>
+                </div>
+                <div class="slider-overlay" id="slider3">
+                    <div class="slider-button"></div>
+                </div>
+            </div>
+
+            <div class="stats-comparison">
+                <div class="stat-column before">
+                    <h3>❌ Before</h3>
+                    <div class="stat-item">
+                        <span class="stat-label">Conversion Rate</span>
+                        <span class="stat-value">2.1%</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Trial Signups</span>
+                        <span class="stat-value">23/mo</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Mobile Optimized</span>
+                        <span class="stat-value">No</span>
+                    </div>
+                </div>
+
+                <div class="stat-column after">
+                    <h3>✓ After</h3>
+                    <div class="stat-item">
+                        <span class="stat-label">Conversion Rate</span>
+                        <span class="stat-value">12.3%</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Trial Signups</span>
+                        <span class="stat-value">150/mo</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Mobile Optimized</span>
+                        <span class="stat-value">Yes</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="cta-section" style="margin: 5rem 2rem;">
+        <h2>Ready For Your Transformation?</h2>
+        <p>Let's transform your website into a high-converting business asset.</p>
+        <a href="contact.html" class="btn btn-primary">Request Free Consultation</a>
+    </div>
+
+    <script>
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        const html = document.documentElement;
+
+        const currentTheme = localStorage.getItem('theme') || 'dark';
+        html.setAttribute('data-theme', currentTheme);
+        themeIcon.textContent = currentTheme === 'light' ? '🌙' : '☀️';
+
+        themeToggle.addEventListener('click', () => {
+            const theme = html.getAttribute('data-theme');
+            const newTheme = theme === 'light' ? 'dark' : 'light';
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            themeIcon.textContent = newTheme === 'light' ? '🌙' : '☀️';
+        });
+
+        // Comparison Slider Logic
+        function initComparison(comparisonId, afterSideId, sliderId) {
+            const slider = document.getElementById(sliderId);
+            const afterSide = document.getElementById(afterSideId);
+            const comparison = document.getElementById(comparisonId);
+            let isDragging = false;
+
+            function updateSlider(x) {
+                const rect = comparison.getBoundingClientRect();
+                let position = ((x - rect.left) / rect.width) * 100;
+                position = Math.max(0, Math.min(100, position));
+                
+                slider.style.left = position + '%';
+                afterSide.style.clipPath = `inset(0 0 0 ${position}%)`;
+            }
+
+            slider.addEventListener('mousedown', () => {
+                isDragging = true;
+            });
+
+            slider.addEventListener('touchstart', () => {
+                isDragging = true;
+            });
+
+            document.addEventListener('mouseup', () => {
+                isDragging = false;
+            });
+
+            document.addEventListener('touchend', () => {
+                isDragging = false;
+            });
+
+            document.addEventListener('mousemove', (e) => {
+                if (isDragging) {
+                    updateSlider(e.clientX);
+                }
+            });
+
+            document.addEventListener('touchmove', (e) => {
+                if (isDragging) {
+                    updateSlider(e.touches[0].clientX);
+                }
+            });
+
+            comparison.addEventListener('click', (e) => {
+                updateSlider(e.clientX);
+            });
+        }
+
+        // Initialize all comparisons
+        initComparison('comparison1', 'afterSide1', 'slider1');
+        initComparison('comparison2', 'afterSide2', 'slider2');
+        initComparison('comparison3', 'afterSide3', 'slider3');
+    </script>
+</body>
+</html>
